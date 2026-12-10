@@ -3,9 +3,9 @@ IMÁGENES DEL SITIO IEC
 Coloca aquí los archivos con estos nombres exactos y aparecerán
 automáticamente en el sitio (mientras no existan, su espacio se oculta solo):
 
-retrato.jpg  — Retrato profesional del fundador (ya incluido). Vertical, mín. 800px ancho.
-firma.jpg    — Atmósfera para la página La firma (arquitectura, despacho, documentos). Horizontal, mín. 1600px.
-alcance.jpg  — Panorámica regional para la página Alcance (ciudad LATAM). Horizontal, mín. 1600px.
+retrato.jpg : Retrato profesional del fundador (ya incluido). Vertical, mín. 800px ancho.
+firma.jpg   : Atmósfera para la página La firma (arquitectura, despacho, documentos). Horizontal, mín. 1600px.
+alcance.jpg : Panorámica regional para la página Alcance (ciudad LATAM). Horizontal, mín. 1600px.
 
 Recomendaciones: sin personas identificables salvo el retrato; licencia
 documentada de cada imagen; el sitio les aplica tratamiento monocromo
