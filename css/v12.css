@@ -1527,6 +1527,9 @@ body[data-page="capacidades"] .nd-fig:has(>svg)::before{content:"";display:block
 body[data-page="firma"] .nd-main .w-reti .nd-fig:has(>svg)>svg{display:none}
 .nd-chip.nd-yes{color:#0F2A33}
 
+/* juez: un solo tratamiento del retrato del fundador (color) en todo el sitio */
+.w-retrato-foto img, img.w-ini{filter:none}
+
 /* === pulido movil.css === */
 /* ==========================================================================
    Pulido MÓVIL v12 (320 a 767 px). Todo dentro de @media (max-width:767px).
