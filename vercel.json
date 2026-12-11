@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -55,49 +57,108 @@
   "redirects": [
     {
       "source": "/en/blog/workplace-investigation-interviews",
-      "destination": "/en/article-interviews.html",
+      "destination": "/en/article-interviews",
       "permanent": true
     },
     {
       "source": "/en/blog/termination-for-misconduct-mistakes",
-      "destination": "/en/article-termination.html",
+      "destination": "/en/article-termination",
       "permanent": true
     },
     {
       "source": "/en/blog/why-whistleblowing-systems-fail",
-      "destination": "/en/article-whistleblowing.html",
+      "destination": "/en/article-whistleblowing",
       "permanent": true
     },
     {
       "source": "/en/blog/:resto*",
-      "destination": "/en/insights.html",
+      "destination": "/en/insights",
       "permanent": true
     },
     {
       "source": "/blog/:resto*",
-      "destination": "/perspectivas.html",
+      "destination": "/perspectivas",
       "permanent": true
     },
     {
       "source": "/en/utility/faq",
-      "destination": "/en/faq.html",
+      "destination": "/en/faq",
       "permanent": true
     },
     {
       "source": "/en/utility/:resto*",
-      "destination": "/en/index.html",
+      "destination": "/en",
       "permanent": true
     },
     {
       "source": "/articulo-ley-karin-dos-anos.html",
-      "destination": "/perspectivas.html",
+      "destination": "/perspectivas",
       "permanent": true
     },
     {
       "source": "/en/article-karin-act-two-years.html",
-      "destination": "/en/insights.html",
+      "destination": "/en/insights",
+      "permanent": true
+    },
+    {
+      "source": "/expediente.html",
+      "destination": "/capacidades",
+      "permanent": true
+    },
+    {
+      "source": "/expediente",
+      "destination": "/capacidades",
+      "permanent": true
+    },
+    {
+      "source": "/en/case-file.html",
+      "destination": "/en/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/en/case-file",
+      "destination": "/en/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/assessment.html",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/assessment",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/en/assessment.html",
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/assessment",
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/plazos.html",
+      "destination": "/observatorio",
+      "permanent": true
+    },
+    {
+      "source": "/plazos",
+      "destination": "/observatorio",
+      "permanent": true
+    },
+    {
+      "source": "/en/deadlines.html",
+      "destination": "/en/observatory",
+      "permanent": true
+    },
+    {
+      "source": "/en/deadlines",
+      "destination": "/en/observatory",
       "permanent": true
     }
-  ],
-  "trailingSlash": false
+  ]
 }

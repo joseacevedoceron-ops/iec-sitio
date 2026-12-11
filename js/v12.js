@@ -153,7 +153,7 @@ v.addEventListener("ended",function(){b.hidden=false});})();
     });
   }
   envolver(document.querySelector('main'));
-  /* resultados que se pintan después (calculadora de plazos, assessment) */
+  /* resultados que se pintan después */
   if ('MutationObserver' in window) {
     var pend = false;
     var mo = new MutationObserver(function () {
@@ -374,8 +374,8 @@ v.addEventListener("ended",function(){b.hidden=false});})();
 function iecRecibido(f,d,lang,msg,urg){
  var es=lang!=='en',e=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var ahora=new Date(),fecha=ahora.toLocaleDateString(es?'es-MX':'en-US',{day:'numeric',month:'short',year:'numeric'})+' · '+ahora.toLocaleTimeString(es?'es-MX':'en-US',{hour:'2-digit',minute:'2-digit'});
- var L=es?{t:urg?'Denuncia activa recibida':'Solicitud recibida',st:'Recibida',env:'Enviado',res:'Lo que nos envió',n:'Nombre',c:'Empresa',m:'Correo',tel:'Teléfono',p:'Estado',s:'Tamaño',sig:'Siguiente paso',p1:urg?'Respuesta hoy, en horario hábil':'Respuesta en un día hábil',p2:'Diagnóstico de 30 minutos con la dirección de la firma',cal:'Agendar ahora en el calendario',urgT:'¿Tiene un caso con plazos corriendo?',urgA:'Denuncia activa',urgU:'urgente.html'}
-  :{t:urg?'Active complaint received':'Request received',st:'Received',env:'Sent',res:'What you sent',n:'Name',c:'Company',m:'Email',tel:'Phone',p:'State',s:'Size',sig:'Next step',p1:urg?'Response today, during business hours':'Response within one business day',p2:'30-minute consultation with the firm’s leadership',cal:'Book a time on the calendar now',urgT:'A case with deadlines running?',urgA:'Active complaint',urgU:'urgent.html'};
+ var L=es?{t:urg?'Denuncia activa recibida':'Solicitud recibida',st:'Recibida',env:'Enviado',res:'Lo que nos envió',n:'Nombre',c:'Empresa',m:'Correo',tel:'Teléfono',p:'Estado',s:'Tamaño',sig:'Siguiente paso',p1:urg?'Respuesta hoy, en horario hábil':'Respuesta en un día hábil',p2:'Diagnóstico de 30 minutos con la dirección de la firma',cal:'Agendar ahora en el calendario',urgT:'¿Tiene un caso con plazos corriendo?',urgA:'Denuncia activa',urgU:'/urgente'}
+  :{t:urg?'Active complaint received':'Request received',st:'Received',env:'Sent',res:'What you sent',n:'Name',c:'Company',m:'Email',tel:'Phone',p:'State',s:'Size',sig:'Next step',p1:urg?'Response today, during business hours':'Response within one business day',p2:'30-minute consultation with the firm’s leadership',cal:'Book a time on the calendar now',urgT:'A case with deadlines running?',urgA:'Active complaint',urgU:'/en/urgent'};
  var filas=[[L.n,d.nombre],[L.c,d.empresa],[L.m,d.correo]];
  if(urg&&d.telefono)filas.push([L.tel,d.telefono]);
  if(d.pais)filas.push([L.p,d.pais]);
