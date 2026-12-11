@@ -3362,3 +3362,6 @@ body.w-index main>section.w-band.w-busq.w-marfil{content-visibility:visible;cont
    white-space:normal!important;display:inline!important;min-height:0!important;color:rgba(255,255,255,.82)}
  .w-bc .r7-bc-1{white-space:nowrap}
 }
+
+/* juez: palomas y equis centradas en su cuadro (corrección de José en la vista previa, 11 dic 2026) */
+.nd-main .nd-ulist .nd-yes,.nd-main .nd-ulist .nd-no{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 18px;width:18px!important;height:18px!important;margin-top:2px;padding:0;font-size:11px!important;line-height:1!important;font-weight:600;overflow:hidden;box-sizing:border-box}
