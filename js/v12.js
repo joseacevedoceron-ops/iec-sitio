@@ -77,7 +77,7 @@ if(figs){
  if(!RM)anda();else para();
 }
 /* aparición al scroll */
-if(!RM&&"IntersectionObserver" in window){
+if(false){
  var fx=[].slice.call(document.querySelectorAll(".fx")),
      io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;
@@ -216,18 +216,17 @@ v.addEventListener("ended",function(){b.hidden=false});})();
       var r=h.getBoundingClientRect(),p;
       if(reduce){p=1}else{p=(vh*0.78-r.top)/Math.max(r.height,1);p=Math.max(0,Math.min(1,p));}
       if(h._p!==undefined&&Math.abs(h._p-p)<0.004)return;h._p=p;
-      h.style.setProperty('--p',p.toFixed(3));
-      var st=h.querySelectorAll('.tx-step'),n=st.length;if(!n)return;
-      var vert=n>1&&st[1].offsetTop>st[0].offsetTop+4;
+      if(!h._ri)h._ri=h.querySelector('.tx-flow-rail i')||h;h._ri.style.setProperty('--p',p.toFixed(3));
+      var st=h._st||(h._st=h.querySelectorAll('.tx-step')),n=st.length;if(!n)return;
+      if(!h._f){h._f=[];var vert=n>1&&st[1].offsetTop>st[0].offsetTop+4,hh=Math.max(h.offsetHeight,1);for(var j=0;j<n;j++)h._f.push(vert?st[j].offsetTop/hh:(n>1?j/(n-1):0))}
       for(var i=0;i<n;i++){
-        var f=vert?(st[i].offsetTop/Math.max(h.offsetHeight,1)):(n>1?i/(n-1):0);
-        st[i].classList.toggle('is-on',p>=f-0.02||reduce);
+        st[i].classList.toggle('is-on',p>=h._f[i]-0.02||reduce);
       }
     });
   }
   if(hosts.length){var tk=false;
     w.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;pinta()})}},{passive:true});
-    w.addEventListener('resize',function(){hosts.forEach(function(h){h._p=undefined});pinta()});
+    w.addEventListener('resize',function(){hosts.forEach(function(h){h._p=undefined;h._f=null});pinta()});
     pinta();
   }
 
@@ -452,7 +451,7 @@ window.iecFallo=function(f,lang,href){
  var t=document.querySelector('.nd-tabs');if(!t)return;
  function limpia(){[].forEach.call(t.querySelectorAll('a.is-on'),function(a){var s=document.querySelector(a.getAttribute('href'));
   if(s&&s.getBoundingClientRect().bottom<140){a.classList.remove('is-on');a.removeAttribute('aria-current')}})}
- addEventListener('scroll',function(){requestAnimationFrame(limpia)},{passive:true});
+ var tkl=false;addEventListener('scroll',function(){if(!tkl){tkl=true;requestAnimationFrame(function(){tkl=false;limpia()})}},{passive:true});
  if('MutationObserver' in window)new MutationObserver(function(){limpia()}).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 /* ronda 6 · 2: rieles móviles con alto adaptable: el riel mide lo que la tarjeta visible (la más alta de las que se ven),
@@ -466,7 +465,7 @@ window.iecFallo=function(f,lang,href){
   var cs=getComputedStyle(r);if(cs.display!=='flex'||r.scrollWidth<=r.clientWidth+4){r.style.height='';r.classList.remove('r6-adapt');return}
   var rr=r.getBoundingClientRect(),max=0;
   [].forEach.call(r.children,function(c){var b=c.getBoundingClientRect();var vis=Math.min(b.right,rr.right)-Math.max(b.left,rr.left);
-   if(vis>b.width*0.25&&b.height>max)max=b.height});
+   if(vis>8&&b.height>max)max=b.height});
   if(!max)return;
   r.classList.add('r6-adapt');
   var h=max+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
@@ -474,8 +473,9 @@ window.iecFallo=function(f,lang,href){
  }
  rieles.forEach(function(r){
   var t=null;mide(r);
-  r.addEventListener('scroll',function(){if(t)cancelAnimationFrame(t);t=requestAnimationFrame(function(){mide(r)})},{passive:true});
-  if('ResizeObserver' in window)new ResizeObserver(function(){mide(r)}).observe(r);
+  var fin=function(){clearTimeout(t);t=setTimeout(function(){mide(r)},90)};r.addEventListener('scroll',fin,{passive:true});
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(){mide(r)});[].forEach.call(r.children,function(c){ro.observe(c)})}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mide(r)});
  });
  addEventListener('resize',function(){rieles.forEach(mide)});
  if(!red)document.documentElement.classList.add('r6-anim');
