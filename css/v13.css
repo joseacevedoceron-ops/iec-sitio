@@ -209,3 +209,30 @@ html body main .id-hero-c>*{margin-left:auto!important;margin-right:auto!importa
 html body main .id-foto .id-hero-c>div:not(.tx-hchips){justify-content:center!important}
 html body main .id-foto .id-hero-c a.tx-chip,html body main .id-foto .id-hero-c a{text-decoration:none!important}
 @media (max-width:760px){html body main details.tx-md>summary{padding-left:16px!important;padding-right:16px!important}}
+.id-ini .id-sec+section{border-top:1px solid var(--linea)}
+html body main .nd-stat .nd-cn{font-size:clamp(44px,4.4vw,60px)!important;font-weight:300!important;line-height:1.1!important;color:var(--tinta)!important}
+html body main .nd-stat .nd-cn small{font-size:.55em!important}
+html body main .tx-pq{border-top:0!important}
+html body main .nd-fnote{margin-top:18px!important;font-size:14px!important}
+html body main .nd-ulist+.tx-lbl{display:block!important;margin-top:40px!important}
+html body main .r7-vt{font-size:17px!important;word-break:normal!important;overflow-wrap:normal!important}
+html body main .w-sform .w-cta svg{display:none!important}
+html body main .r7-vt{font-size:15px!important}
+html body main .nd-aside ul{list-style:none!important;padding:0!important;margin:0 0 18px!important}
+html body main .nd-aside li{display:flex!important;justify-content:space-between!important;gap:16px!important;padding:12px 0!important;border-bottom:1px solid var(--linea)!important;margin:0!important}
+html body main .nd-rcard .nd-tag{margin-bottom:14px!important;align-self:flex-start}
+html body main .nd-acts{margin-top:28px!important}
+html body main .nd-feat p+.nd-btn{margin-top:18px!important}
+@media (max-width:760px){
+ html body main .w-sform .w-cta{min-width:52px!important;padding:0 14px!important}
+ html body main .w-sform .w-cta svg{display:block!important;width:18px;height:18px}
+ html body main .nd-btn,html body main .w-cta{max-width:100%!important;padding-left:20px!important;padding-right:20px!important}
+ html body main .nd-filt .nd-w{padding-left:20px!important;scroll-padding-left:20px!important}
+}
+html body main .id-hero .tx-hchips>*{text-align:center!important}
+@media (max-width:760px){
+ html body main .nd-legal table :is(td,th){width:auto!important;max-width:none!important}
+ html body main .nd-filt,html body main .nd-filt>*{box-sizing:border-box!important}
+ html body main .nd-ug>*+*{margin-top:44px!important}
+}
+html body main dd .tx-v.r7-vt.r7-vt.r7-vt.r7-vt{font-size:17px!important;letter-spacing:0!important}
